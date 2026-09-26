@@ -1,0 +1,27 @@
+{
+  "frozen_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "subbands": [
+      "A3",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    "dwt_mode": "symmetric",
+    "kmeans_k": 2,
+    "kmeans_n_init": 20,
+    "threshold": 0.5
+  },
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "mode": "learning",
+  "methodological_status": "Secondary robustness/scalability analysis. The V3 primary frozen result remains unchanged."
+}

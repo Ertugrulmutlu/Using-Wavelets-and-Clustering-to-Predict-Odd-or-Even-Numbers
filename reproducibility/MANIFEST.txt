@@ -1,0 +1,34 @@
+Wavelet-Based Parity Detection Revisited
+paper-v2 reproducibility bundle
+
+Primary frozen configuration:
+- db2
+- level 3
+- 32-bit left-zero-padded representation
+- symmetric DWT boundary mode
+- mean absolute coefficient magnitude (MAV)
+- k-means k=2
+- random seed 42
+
+Primary held-out test:
+- N = 2001
+- Accuracy = 84.26%
+
+Clean validation ablations:
+- LSB masked, MAV-only = 48.15%
+- Right padding, MAV-only = 65.20%
+
+Contents:
+- scripts/wavelet_parity_v2.py
+- scripts/wavelet_parity_v3.py
+- scripts/wavelet_parity_v4.py
+- scripts/wavelet_parity_v5.py
+- artifacts/model_selection/
+- artifacts/primary/
+- artifacts/core_ablations/
+- artifacts/v3_suite/
+- artifacts/v4/
+- artifacts/v5/
+
+The primary held-out result is frozen.
+V4 and V5 are secondary robustness and mechanistic analyses.

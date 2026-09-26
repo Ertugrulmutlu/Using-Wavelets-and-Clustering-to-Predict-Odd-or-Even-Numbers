@@ -1,0 +1,101 @@
+{
+  "frozen_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "subbands": [
+      "A3",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    "dwt_mode": "symmetric",
+    "kmeans_k": 2,
+    "kmeans_n_init": 20,
+    "threshold": 0.5
+  },
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "analysis": "OOD magnitude generalization",
+  "fit_source_range": [
+    0,
+    10001
+  ],
+  "fit_n_samples": 8000,
+  "primary_test_n_not_used_for_ood_fit": 2001,
+  "fit_metrics": {
+    "n_samples": 8000,
+    "accuracy": 0.84325,
+    "balanced_accuracy": 0.84325,
+    "accuracy_ci95_wilson": [
+      0.835118491811894,
+      0.8510520091135617
+    ],
+    "tn": 3388,
+    "fp": 612,
+    "fn": 642,
+    "tp": 3358
+  },
+  "ood_cap": 0,
+  "ranges": {
+    "10001-20000": {
+      "n_samples": 10000,
+      "accuracy": 0.7998,
+      "balanced_accuracy": 0.7998000000000001,
+      "accuracy_ci95_wilson": [
+        0.7918425955333452,
+        0.8075271505849857
+      ],
+      "tn": 3215,
+      "fp": 1785,
+      "fn": 217,
+      "tp": 4783
+    },
+    "20001-50000": {
+      "n_samples": 30000,
+      "accuracy": 0.7150666666666666,
+      "balanced_accuracy": 0.7150666666666666,
+      "accuracy_ci95_wilson": [
+        0.7099315070344185,
+        0.7201467533440791
+      ],
+      "tn": 6753,
+      "fp": 8247,
+      "fn": 301,
+      "tp": 14699
+    },
+    "50001-100000": {
+      "n_samples": 50000,
+      "accuracy": 0.66324,
+      "balanced_accuracy": 0.66324,
+      "accuracy_ci95_wilson": [
+        0.6590850593948911,
+        0.6673698584208634
+      ],
+      "tn": 8561,
+      "fp": 16439,
+      "fn": 399,
+      "tp": 24601
+    },
+    "100001-1000000": {
+      "n_samples": 900000,
+      "accuracy": 0.5969066666666667,
+      "balanced_accuracy": 0.5969066666666667,
+      "accuracy_ci95_wilson": [
+        0.5958928319134823,
+        0.5979196741419365
+      ],
+      "tn": 89433,
+      "fp": 360567,
+      "fn": 2217,
+      "tp": 447783
+    }
+  },
+  "note": "The frozen OOD model is fit/calibrated only on the original V3 train+validation samples from 0..10000 (8000 samples). The original primary held-out test is excluded from OOD fitting. No OOD labels are used for fitting or calibration."
+}

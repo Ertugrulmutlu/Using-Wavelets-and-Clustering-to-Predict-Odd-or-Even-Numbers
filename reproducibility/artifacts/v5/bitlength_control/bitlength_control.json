@@ -1,0 +1,109 @@
+{
+  "script": "wavelet_parity_v5.py",
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "frozen_primary_reference": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "primary_test_accuracy": 0.8426,
+    "status": "not replaced by V5"
+  },
+  "active_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "dwt_mode": "symmetric",
+    "random_state": 42,
+    "batch_size": 20000
+  },
+  "analysis": "bit-length-controlled within-band generalization",
+  "bitlength_cap": 50000,
+  "results": [
+    {
+      "bit_length": 10,
+      "range_start": 512,
+      "range_end_exclusive": 1024,
+      "n_used": 512,
+      "n_train": 409,
+      "n_test": 103,
+      "train_accuracy": 0.8557457212713936,
+      "test_accuracy": 0.7864077669902912,
+      "balanced_accuracy": 0.7861990950226244,
+      "ci95_low": 0.6977157609952813,
+      "ci95_high": 0.8545035992539101
+    },
+    {
+      "bit_length": 12,
+      "range_start": 2048,
+      "range_end_exclusive": 4096,
+      "n_used": 2048,
+      "n_train": 1638,
+      "n_test": 410,
+      "train_accuracy": 0.8345543345543346,
+      "test_accuracy": 0.875609756097561,
+      "balanced_accuracy": 0.875609756097561,
+      "ci95_low": 0.8401353626012658,
+      "ci95_high": 0.9041107450882464
+    },
+    {
+      "bit_length": 14,
+      "range_start": 8192,
+      "range_end_exclusive": 16384,
+      "n_used": 8192,
+      "n_train": 6553,
+      "n_test": 1639,
+      "train_accuracy": 0.8358003967648405,
+      "test_accuracy": 0.835875533862111,
+      "balanced_accuracy": 0.8358721224574883,
+      "ci95_low": 0.8171620852761937,
+      "ci95_high": 0.8530181682552483
+    },
+    {
+      "bit_length": 16,
+      "range_start": 32768,
+      "range_end_exclusive": 65536,
+      "n_used": 32768,
+      "n_train": 26214,
+      "n_test": 6554,
+      "train_accuracy": 0.8015945677882048,
+      "test_accuracy": 0.805004577357339,
+      "balanced_accuracy": 0.8050045773573391,
+      "ci95_low": 0.7952349385647974,
+      "ci95_high": 0.8144168712623869
+    },
+    {
+      "bit_length": 18,
+      "range_start": 131072,
+      "range_end_exclusive": 262144,
+      "n_used": 50000,
+      "n_train": 40000,
+      "n_test": 10000,
+      "train_accuracy": 0.786425,
+      "test_accuracy": 0.7838,
+      "balanced_accuracy": 0.7838,
+      "ci95_low": 0.775623446699481,
+      "ci95_high": 0.7917585878181387
+    },
+    {
+      "bit_length": 20,
+      "range_start": 524288,
+      "range_end_exclusive": 1048576,
+      "n_used": 50000,
+      "n_train": 40000,
+      "n_test": 10000,
+      "train_accuracy": 0.786925,
+      "test_accuracy": 0.7929,
+      "balanced_accuracy": 0.7928999999999999,
+      "ci95_low": 0.7848457859917705,
+      "ci95_high": 0.800729259498754
+    }
+  ],
+  "note": "Each bit-length band receives its own fresh stratified 80/20 split and calibration; this is secondary analysis, not a replacement primary test."
+}

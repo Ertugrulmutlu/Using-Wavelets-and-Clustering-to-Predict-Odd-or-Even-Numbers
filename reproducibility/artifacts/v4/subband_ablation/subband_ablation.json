@@ -1,0 +1,291 @@
+{
+  "frozen_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "subbands": [
+      "A3",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    "dwt_mode": "symmetric",
+    "kmeans_k": 2,
+    "kmeans_n_init": 20,
+    "threshold": 0.5
+  },
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "analysis": "subband ablation",
+  "dataset": {
+    "start": 0,
+    "end_exclusive": 10001
+  },
+  "split": {
+    "n_train": 6000,
+    "n_validation": 2000,
+    "n_primary_test_not_used_here": 2001,
+    "random_state": 42
+  },
+  "results": {
+    "A3": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.8458333333333333,
+        "balanced_accuracy": 0.8458333333333334,
+        "accuracy_ci95_wilson": [
+          0.8364749890237992,
+          0.8547491098931341
+        ],
+        "tn": 2542,
+        "fp": 458,
+        "fn": 467,
+        "tp": 2533
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.832,
+        "balanced_accuracy": 0.832,
+        "accuracy_ci95_wilson": [
+          0.8149814493095409,
+          0.8477455846037185
+        ],
+        "tn": 827,
+        "fp": 173,
+        "fn": 163,
+        "tp": 837
+      }
+    },
+    "D3": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.511,
+        "balanced_accuracy": 0.511,
+        "accuracy_ci95_wilson": [
+          0.49834832343139934,
+          0.5236375997148742
+        ],
+        "tn": 1253,
+        "fp": 1747,
+        "fn": 1187,
+        "tp": 1813
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.5235,
+        "balanced_accuracy": 0.5235,
+        "accuracy_ci95_wilson": [
+          0.5015866441524377,
+          0.5453232513203381
+        ],
+        "tn": 420,
+        "fp": 580,
+        "fn": 373,
+        "tp": 627
+      }
+    },
+    "D2": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.505,
+        "balanced_accuracy": 0.505,
+        "accuracy_ci95_wilson": [
+          0.49234973541507027,
+          0.517643866015054
+        ],
+        "tn": 1716,
+        "fp": 1284,
+        "fn": 1686,
+        "tp": 1314
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.503,
+        "balanced_accuracy": 0.503,
+        "accuracy_ci95_wilson": [
+          0.48110219120282177,
+          0.5248863060915752
+        ],
+        "tn": 539,
+        "fp": 461,
+        "fn": 533,
+        "tp": 467
+      }
+    },
+    "D1": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.5278333333333334,
+        "balanced_accuracy": 0.5278333333333334,
+        "accuracy_ci95_wilson": [
+          0.5151874255325648,
+          0.5404436224284608
+        ],
+        "tn": 1634,
+        "fp": 1366,
+        "fn": 1467,
+        "tp": 1533
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.504,
+        "balanced_accuracy": 0.504,
+        "accuracy_ci95_wilson": [
+          0.48210057999957956,
+          0.5258840830596164
+        ],
+        "tn": 495,
+        "fp": 505,
+        "fn": 487,
+        "tp": 513
+      }
+    },
+    "A3+D3": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.8458333333333333,
+        "balanced_accuracy": 0.8458333333333334,
+        "accuracy_ci95_wilson": [
+          0.8364749890237992,
+          0.8547491098931341
+        ],
+        "tn": 2542,
+        "fp": 458,
+        "fn": 467,
+        "tp": 2533
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.832,
+        "balanced_accuracy": 0.832,
+        "accuracy_ci95_wilson": [
+          0.8149814493095409,
+          0.8477455846037185
+        ],
+        "tn": 827,
+        "fp": 173,
+        "fn": 163,
+        "tp": 837
+      }
+    },
+    "D3+D2": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.511,
+        "balanced_accuracy": 0.511,
+        "accuracy_ci95_wilson": [
+          0.49834832343139934,
+          0.5236375997148742
+        ],
+        "tn": 1253,
+        "fp": 1747,
+        "fn": 1187,
+        "tp": 1813
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.5235,
+        "balanced_accuracy": 0.5235,
+        "accuracy_ci95_wilson": [
+          0.5015866441524377,
+          0.5453232513203381
+        ],
+        "tn": 420,
+        "fp": 580,
+        "fn": 373,
+        "tp": 627
+      }
+    },
+    "D2+D1": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.5278333333333334,
+        "balanced_accuracy": 0.5278333333333334,
+        "accuracy_ci95_wilson": [
+          0.5151874255325648,
+          0.5404436224284608
+        ],
+        "tn": 1634,
+        "fp": 1366,
+        "fn": 1467,
+        "tp": 1533
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.504,
+        "balanced_accuracy": 0.504,
+        "accuracy_ci95_wilson": [
+          0.48210057999957956,
+          0.5258840830596164
+        ],
+        "tn": 495,
+        "fp": 505,
+        "fn": 487,
+        "tp": 513
+      }
+    },
+    "D3+D2+D1": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.5278333333333334,
+        "balanced_accuracy": 0.5278333333333334,
+        "accuracy_ci95_wilson": [
+          0.5151874255325648,
+          0.5404436224284608
+        ],
+        "tn": 1634,
+        "fp": 1366,
+        "fn": 1467,
+        "tp": 1533
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.504,
+        "balanced_accuracy": 0.504,
+        "accuracy_ci95_wilson": [
+          0.48210057999957956,
+          0.5258840830596164
+        ],
+        "tn": 495,
+        "fp": 505,
+        "fn": 487,
+        "tp": 513
+      }
+    },
+    "A3+D3+D2+D1": {
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.8458333333333333,
+        "balanced_accuracy": 0.8458333333333334,
+        "accuracy_ci95_wilson": [
+          0.8364749890237992,
+          0.8547491098931341
+        ],
+        "tn": 2542,
+        "fp": 458,
+        "fn": 467,
+        "tp": 2533
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.832,
+        "balanced_accuracy": 0.832,
+        "accuracy_ci95_wilson": [
+          0.8149814493095409,
+          0.8477455846037185
+        ],
+        "tn": 827,
+        "fp": 173,
+        "fn": 163,
+        "tp": 837
+      }
+    }
+  },
+  "note": "This is an explanatory validation ablation; it does not redefine the frozen primary model."
+}

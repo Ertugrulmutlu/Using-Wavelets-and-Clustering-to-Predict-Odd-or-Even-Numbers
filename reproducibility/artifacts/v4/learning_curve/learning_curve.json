@@ -1,0 +1,118 @@
+{
+  "frozen_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "subbands": [
+      "A3",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    "dwt_mode": "symmetric",
+    "kmeans_k": 2,
+    "kmeans_n_init": 20,
+    "threshold": 0.5
+  },
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "analysis": "learning curve",
+  "dataset": {
+    "start": 0,
+    "end_exclusive": 100001,
+    "n_total": 100001
+  },
+  "fixed_holdout_size": 20001,
+  "training_pool_size": 80000,
+  "random_state": 42,
+  "learning_repeats": 5,
+  "summary": [
+    {
+      "train_size": 500,
+      "repeats": 5,
+      "mean_accuracy": 0.7947102644867757,
+      "std_accuracy": 0.0035528140564447894,
+      "min_accuracy": 0.7885105744712765,
+      "max_accuracy": 0.7968101594920254,
+      "mean_balanced_accuracy": 0.7947113788621137,
+      "holdout_size": 20001
+    },
+    {
+      "train_size": 1000,
+      "repeats": 5,
+      "mean_accuracy": 0.7957002149892505,
+      "std_accuracy": 0.002187183488159924,
+      "min_accuracy": 0.7918104094795261,
+      "max_accuracy": 0.7970601469926504,
+      "mean_balanced_accuracy": 0.7957008759124087,
+      "holdout_size": 20001
+    },
+    {
+      "train_size": 2500,
+      "repeats": 5,
+      "mean_accuracy": 0.7967601619919004,
+      "std_accuracy": 0.0006800395234605875,
+      "min_accuracy": 0.7956102194890255,
+      "max_accuracy": 0.7974101294935253,
+      "mean_balanced_accuracy": 0.7967602409759024,
+      "holdout_size": 20001
+    },
+    {
+      "train_size": 5000,
+      "repeats": 5,
+      "mean_accuracy": 0.7967801609919505,
+      "std_accuracy": 0.00022247483087132317,
+      "min_accuracy": 0.7965101744912755,
+      "max_accuracy": 0.7971101444927754,
+      "mean_balanced_accuracy": 0.7967802119788021,
+      "holdout_size": 20001
+    },
+    {
+      "train_size": 10000,
+      "repeats": 5,
+      "mean_accuracy": 0.7969701514924254,
+      "std_accuracy": 0.0002484830486433596,
+      "min_accuracy": 0.7966601669916504,
+      "max_accuracy": 0.7973101344932754,
+      "mean_balanced_accuracy": 0.7969702459754024,
+      "holdout_size": 20001
+    },
+    {
+      "train_size": 25000,
+      "repeats": 5,
+      "mean_accuracy": 0.7972501374931253,
+      "std_accuracy": 0.00016354609503321153,
+      "min_accuracy": 0.7970101494925254,
+      "max_accuracy": 0.7974101294935253,
+      "mean_balanced_accuracy": 0.7972502679732026,
+      "holdout_size": 20001
+    },
+    {
+      "train_size": 50000,
+      "repeats": 5,
+      "mean_accuracy": 0.7971201439928003,
+      "std_accuracy": 0.00010246438444036981,
+      "min_accuracy": 0.7970101494925254,
+      "max_accuracy": 0.7972101394930253,
+      "mean_balanced_accuracy": 0.7971201869813018,
+      "holdout_size": 20001
+    },
+    {
+      "train_size": 80000,
+      "repeats": 1,
+      "mean_accuracy": 0.7972101394930253,
+      "std_accuracy": 0.0,
+      "min_accuracy": 0.7972101394930253,
+      "max_accuracy": 0.7972101394930253,
+      "mean_balanced_accuracy": 0.797210193980602,
+      "holdout_size": 20001
+    }
+  ],
+  "note": "The holdout is fixed across train sizes. Training subsets are stratified samples from the remaining 80% of the larger 0..learning_end-1 range."
+}

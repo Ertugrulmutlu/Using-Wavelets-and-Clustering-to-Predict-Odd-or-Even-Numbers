@@ -1,0 +1,28 @@
+{
+  "script": "wavelet_parity_v5.py",
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "frozen_primary_reference": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "primary_test_accuracy": 0.8426,
+    "status": "not replaced by V5"
+  },
+  "active_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "dwt_mode": "symmetric",
+    "random_state": 42,
+    "batch_size": 20000
+  },
+  "mode": "k_sensitivity",
+  "methodological_status": "Final secondary mechanism analysis. The frozen primary V3 held-out result remains unchanged and is not re-optimized from these analyses."
+}

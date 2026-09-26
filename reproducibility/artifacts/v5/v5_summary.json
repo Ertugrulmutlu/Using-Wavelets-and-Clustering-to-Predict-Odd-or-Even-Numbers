@@ -1,0 +1,11 @@
+{
+  "status": "final mechanism-focused secondary analysis suite",
+  "frozen_primary_test_accuracy": 0.8426,
+  "available_result_tables": {
+    "lsb_position_sweep": "D:\\DEV\\Projects\\00_ACTIVE\\Parity_codes\\results_v5\\lsb_position_sweep\\lsb_position_sweep.csv",
+    "spatial_reordering": "D:\\DEV\\Projects\\00_ACTIVE\\Parity_codes\\results_v5\\spatial_reordering\\spatial_reordering.csv",
+    "bitlength_control": "D:\\DEV\\Projects\\00_ACTIVE\\Parity_codes\\results_v5\\bitlength_control\\bitlength_control.csv",
+    "boundary_modes": "D:\\DEV\\Projects\\00_ACTIVE\\Parity_codes\\results_v5\\boundary_modes\\boundary_modes.csv",
+    "k_sensitivity": "D:\\DEV\\Projects\\00_ACTIVE\\Parity_codes\\results_v5\\k_sensitivity\\k_sensitivity.csv"
+  }
+}

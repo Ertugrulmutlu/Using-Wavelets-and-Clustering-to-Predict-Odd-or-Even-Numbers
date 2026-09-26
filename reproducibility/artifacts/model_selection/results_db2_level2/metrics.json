@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "start": 0,
+    "end_exclusive": 10001,
+    "wavelet": "db2",
+    "max_level": 2,
+    "subbands": [
+      "A2",
+      "D2",
+      "D1"
+    ],
+    "features": [
+      "energy",
+      "mean_abs",
+      "std"
+    ],
+    "padding": "left",
+    "mask_lsb": false,
+    "signal_length": 64,
+    "random_state": 42,
+    "train_fraction": 0.6000000000000001,
+    "val_fraction": 0.2,
+    "test_fraction": 0.2,
+    "score_definition": "Equal-weight mean of train-cluster empirical odd proportions across subband-feature components.",
+    "method_note": "KMeans is unsupervised, but cluster-to-parity calibration uses training labels. This is not a fully unsupervised classifier."
+  },
+  "train": {
+    "n_samples": 6000,
+    "accuracy": 0.7738333333333334,
+    "balanced_accuracy": 0.7738333333333334,
+    "accuracy_ci95_wilson": [
+      0.7630743832334257,
+      0.7842418550897172
+    ],
+    "tn": 2422,
+    "fp": 578,
+    "fn": 779,
+    "tp": 2221
+  },
+  "validation": {
+    "n_samples": 2000,
+    "accuracy": 0.758,
+    "balanced_accuracy": 0.758,
+    "accuracy_ci95_wilson": [
+      0.7387460385347728,
+      0.7762647287833626
+    ],
+    "tn": 787,
+    "fp": 213,
+    "fn": 271,
+    "tp": 729
+  }
+}

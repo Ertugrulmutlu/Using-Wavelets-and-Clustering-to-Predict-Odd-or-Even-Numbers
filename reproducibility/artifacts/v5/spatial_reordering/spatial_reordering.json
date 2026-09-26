@@ -1,0 +1,93 @@
+{
+  "script": "wavelet_parity_v5.py",
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "frozen_primary_reference": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "primary_test_accuracy": 0.8426,
+    "status": "not replaced by V5"
+  },
+  "active_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "dwt_mode": "symmetric",
+    "random_state": 42,
+    "batch_size": 20000
+  },
+  "analysis": "spatial reordering controls",
+  "permutation_seed": 42,
+  "fixed_random_permutation": [
+    31,
+    19,
+    7,
+    27,
+    26,
+    18,
+    5,
+    22,
+    28,
+    10,
+    24,
+    23,
+    20,
+    9,
+    6,
+    16,
+    3,
+    0,
+    15,
+    17,
+    25,
+    12,
+    21,
+    11,
+    14,
+    30,
+    2,
+    4,
+    29,
+    1,
+    13,
+    8
+  ],
+  "split": {
+    "n_train": 6000,
+    "n_validation": 2000,
+    "n_primary_test_not_used": 2001
+  },
+  "results": [
+    {
+      "condition": "original",
+      "train_accuracy": 0.8458333333333333,
+      "validation_accuracy": 0.832,
+      "balanced_accuracy": 0.832,
+      "ci95_low": 0.8149814493095409,
+      "ci95_high": 0.8477455846037185
+    },
+    {
+      "condition": "reversed",
+      "train_accuracy": 0.8976666666666666,
+      "validation_accuracy": 0.8875,
+      "balanced_accuracy": 0.8875,
+      "ci95_low": 0.8729020064761743,
+      "ci95_high": 0.900612227383428
+    },
+    {
+      "condition": "random_permutation",
+      "train_accuracy": 0.92,
+      "validation_accuracy": 0.91,
+      "balanced_accuracy": 0.9099999999999999,
+      "ci95_low": 0.8966589128425922,
+      "ci95_high": 0.9217690507249873
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "script": "wavelet_parity_v5.py",
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "frozen_primary_reference": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "primary_test_accuracy": 0.8426,
+    "status": "not replaced by V5"
+  },
+  "active_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "dwt_mode": "symmetric",
+    "random_state": 42,
+    "batch_size": 20000
+  },
+  "analysis": "coarse representation baselines",
+  "split": {
+    "n_train": 6000,
+    "n_validation": 2000,
+    "n_primary_test_not_used": 2001
+  },
+  "results": [
+    {
+      "representation": "db2_A3_mean_abs",
+      "train_accuracy": 0.8458333333333333,
+      "validation_accuracy": 0.832,
+      "balanced_accuracy": 0.832,
+      "ci95_low": 0.8149814493095409,
+      "ci95_high": 0.8477455846037185
+    },
+    {
+      "representation": "haar_A3_mean_abs",
+      "train_accuracy": 0.6138333333333333,
+      "validation_accuracy": 0.613,
+      "balanced_accuracy": 0.613,
+      "ci95_low": 0.5914562314474301,
+      "ci95_high": 0.6341104999748539
+    },
+    {
+      "representation": "raw_mean_abs",
+      "train_accuracy": 0.6138333333333333,
+      "validation_accuracy": 0.613,
+      "balanced_accuracy": 0.613,
+      "ci95_low": 0.5914562314474301,
+      "ci95_high": 0.6341104999748539
+    },
+    {
+      "representation": "avg_pool_L3_mean_abs",
+      "train_accuracy": 0.6138333333333333,
+      "validation_accuracy": 0.613,
+      "balanced_accuracy": 0.613,
+      "ci95_low": 0.5914562314474301,
+      "ci95_high": 0.6341104999748539
+    },
+    {
+      "representation": "triangular_lowpass_L3_mean_abs",
+      "train_accuracy": 0.5156666666666667,
+      "validation_accuracy": 0.514,
+      "balanced_accuracy": 0.514,
+      "ci95_low": 0.492089276661589,
+      "ci95_high": 0.5358570440455968
+    }
+  ],
+  "note": "All baselines are one-dimensional summaries and use the same k=2 clustering/calibration protocol."
+}

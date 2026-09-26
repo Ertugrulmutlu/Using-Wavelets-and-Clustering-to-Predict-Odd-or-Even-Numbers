@@ -1,0 +1,400 @@
+{
+  "dataset": {
+    "start": 0,
+    "end_exclusive": 10001,
+    "n_total": 10001,
+    "n_train": 6000,
+    "n_validation": 2000,
+    "n_test_held_out": 2001
+  },
+  "candidate": {
+    "wavelet": "db2",
+    "max_level": 3,
+    "signal_length": 32,
+    "primary_padding": "left",
+    "subbands": [
+      "A3",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    "features": [
+      "energy",
+      "mean_abs",
+      "std"
+    ],
+    "random_state": 42
+  },
+  "test_evaluated": false,
+  "notes": {
+    "raw_summary_baseline": "Applies the same energy/mean_abs/std summaries directly to the fixed-width binary signal, without DWT.",
+    "exact_lsb_reference": "Exact arithmetic/bitwise reference only; not an ML model."
+  },
+  "experiments": {
+    "wavelet_full": {
+      "features": [
+        "energy",
+        "mean_abs",
+        "std"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.8373333333333334,
+        "balanced_accuracy": 0.8373333333333334,
+        "accuracy_ci95_wilson": [
+          0.8277794428295023,
+          0.8464555336562197
+        ],
+        "tn": 2621,
+        "fp": 379,
+        "fn": 597,
+        "tp": 2403
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.825,
+        "balanced_accuracy": 0.825,
+        "accuracy_ci95_wilson": [
+          0.8077284515228983,
+          0.8410254220367682
+        ],
+        "tn": 848,
+        "fp": 152,
+        "fn": 198,
+        "tp": 802
+      }
+    },
+    "wavelet_energy": {
+      "features": [
+        "energy"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.8148333333333333,
+        "balanced_accuracy": 0.8148333333333333,
+        "accuracy_ci95_wilson": [
+          0.8048042614094219,
+          0.8244595086407406
+        ],
+        "tn": 2758,
+        "fp": 242,
+        "fn": 869,
+        "tp": 2131
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.804,
+        "balanced_accuracy": 0.804,
+        "accuracy_ci95_wilson": [
+          0.7860262008733626,
+          0.8208081916255258
+        ],
+        "tn": 905,
+        "fp": 95,
+        "fn": 297,
+        "tp": 703
+      }
+    },
+    "wavelet_mean_abs": {
+      "features": [
+        "mean_abs"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.8458333333333333,
+        "balanced_accuracy": 0.8458333333333334,
+        "accuracy_ci95_wilson": [
+          0.8364749890237992,
+          0.8547491098931341
+        ],
+        "tn": 2542,
+        "fp": 458,
+        "fn": 467,
+        "tp": 2533
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.832,
+        "balanced_accuracy": 0.832,
+        "accuracy_ci95_wilson": [
+          0.8149814493095409,
+          0.8477455846037185
+        ],
+        "tn": 827,
+        "fp": 173,
+        "fn": 163,
+        "tp": 837
+      }
+    },
+    "wavelet_std": {
+      "features": [
+        "std"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.8246666666666667,
+        "balanced_accuracy": 0.8246666666666667,
+        "accuracy_ci95_wilson": [
+          0.8148380598814884,
+          0.834079792981252
+        ],
+        "tn": 2434,
+        "fp": 566,
+        "fn": 486,
+        "tp": 2514
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.813,
+        "balanced_accuracy": 0.813,
+        "accuracy_ci95_wilson": [
+          0.7953171621099848,
+          0.829482722272094
+        ],
+        "tn": 790,
+        "fp": 210,
+        "fn": 164,
+        "tp": 836
+      }
+    },
+    "raw_summary_full": {
+      "features": [
+        "energy",
+        "mean_abs",
+        "std"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.6138333333333333,
+        "balanced_accuracy": 0.6138333333333333,
+        "accuracy_ci95_wilson": [
+          0.6014447231609656,
+          0.6260762693981985
+        ],
+        "tn": 1907,
+        "fp": 1093,
+        "fn": 1224,
+        "tp": 1776
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.613,
+        "balanced_accuracy": 0.613,
+        "accuracy_ci95_wilson": [
+          0.5914562314474301,
+          0.6341104999748539
+        ],
+        "tn": 605,
+        "fp": 395,
+        "fn": 379,
+        "tp": 621
+      }
+    },
+    "raw_summary_energy": {
+      "features": [
+        "energy"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.6138333333333333,
+        "balanced_accuracy": 0.6138333333333333,
+        "accuracy_ci95_wilson": [
+          0.6014447231609656,
+          0.6260762693981985
+        ],
+        "tn": 1907,
+        "fp": 1093,
+        "fn": 1224,
+        "tp": 1776
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.613,
+        "balanced_accuracy": 0.613,
+        "accuracy_ci95_wilson": [
+          0.5914562314474301,
+          0.6341104999748539
+        ],
+        "tn": 605,
+        "fp": 395,
+        "fn": 379,
+        "tp": 621
+      }
+    },
+    "raw_summary_mean_abs": {
+      "features": [
+        "mean_abs"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.6138333333333333,
+        "balanced_accuracy": 0.6138333333333333,
+        "accuracy_ci95_wilson": [
+          0.6014447231609656,
+          0.6260762693981985
+        ],
+        "tn": 1907,
+        "fp": 1093,
+        "fn": 1224,
+        "tp": 1776
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.613,
+        "balanced_accuracy": 0.613,
+        "accuracy_ci95_wilson": [
+          0.5914562314474301,
+          0.6341104999748539
+        ],
+        "tn": 605,
+        "fp": 395,
+        "fn": 379,
+        "tp": 621
+      }
+    },
+    "raw_summary_std": {
+      "features": [
+        "std"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.6051666666666666,
+        "balanced_accuracy": 0.6051666666666666,
+        "accuracy_ci95_wilson": [
+          0.5927344270419389,
+          0.6174643230383429
+        ],
+        "tn": 1211,
+        "fp": 1789,
+        "fn": 580,
+        "tp": 2420
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.5865,
+        "balanced_accuracy": 0.5865,
+        "accuracy_ci95_wilson": [
+          0.5647711791180852,
+          0.6078971595370262
+        ],
+        "tn": 372,
+        "fp": 628,
+        "fn": 199,
+        "tp": 801
+      }
+    },
+    "wavelet_lsb_masked": {
+      "features": [
+        "energy",
+        "mean_abs",
+        "std"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.5068333333333334,
+        "balanced_accuracy": 0.5068333333333334,
+        "accuracy_ci95_wilson": [
+          0.49418244413495616,
+          0.5194754778195471
+        ],
+        "tn": 1674,
+        "fp": 1326,
+        "fn": 1633,
+        "tp": 1367
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.485,
+        "balanced_accuracy": 0.485,
+        "accuracy_ci95_wilson": [
+          0.46314614093272294,
+          0.5069113725952925
+        ],
+        "tn": 509,
+        "fp": 491,
+        "fn": 539,
+        "tp": 461
+      }
+    },
+    "wavelet_right_padding": {
+      "features": [
+        "energy",
+        "mean_abs",
+        "std"
+      ],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.6478333333333334,
+        "balanced_accuracy": 0.6478333333333333,
+        "accuracy_ci95_wilson": [
+          0.6356561372991743,
+          0.6598213449848354
+        ],
+        "tn": 2006,
+        "fp": 994,
+        "fn": 1119,
+        "tp": 1881
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.6465,
+        "balanced_accuracy": 0.6465000000000001,
+        "accuracy_ci95_wilson": [
+          0.6252856135682634,
+          0.6671526709747861
+        ],
+        "tn": 657,
+        "fp": 343,
+        "fn": 364,
+        "tp": 636
+      }
+    },
+    "train_majority": {
+      "features": [],
+      "train": {
+        "n_samples": 6000,
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "accuracy_ci95_wilson": [
+          0.487352302703989,
+          0.512647697296011
+        ],
+        "tn": 3000,
+        "fp": 0,
+        "fn": 3000,
+        "tp": 0
+      },
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "accuracy_ci95_wilson": [
+          0.4781075492434439,
+          0.5218924507565561
+        ],
+        "tn": 1000,
+        "fp": 0,
+        "fn": 1000,
+        "tp": 0
+      }
+    },
+    "exact_lsb_reference": {
+      "features": [
+        "exact_lsb_rule"
+      ],
+      "validation": {
+        "n_samples": 2000,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "accuracy_ci95_wilson": [
+          0.9980828823994873,
+          1.0000000000000002
+        ],
+        "tn": 1000,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1000
+      }
+    }
+  }
+}

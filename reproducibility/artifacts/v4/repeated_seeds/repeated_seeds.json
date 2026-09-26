@@ -1,0 +1,182 @@
+{
+  "frozen_config": {
+    "wavelet": "db2",
+    "level": 3,
+    "signal_length": 32,
+    "padding": "left",
+    "feature": "mean_abs",
+    "subbands": [
+      "A3",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    "dwt_mode": "symmetric",
+    "kmeans_k": 2,
+    "kmeans_n_init": 20,
+    "threshold": 0.5
+  },
+  "runtime_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "pywavelets": "1.8.0",
+    "scikit_learn": "1.9.0"
+  },
+  "analysis": "repeated-seed robustness",
+  "dataset": {
+    "start": 0,
+    "end_exclusive": 10001
+  },
+  "split_per_seed": "stratified 80/20 train/test",
+  "summary": {
+    "n_seeds": 20,
+    "mean_accuracy": 0.8419790104947527,
+    "std_accuracy": 0.005653097220696538,
+    "min_accuracy": 0.8305847076461769,
+    "max_accuracy": 0.8520739630184908,
+    "mean_balanced_accuracy": 0.8419793956043957
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8380809595202399,
+      "balanced_accuracy": 0.8380784215784216
+    },
+    {
+      "seed": 1,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8505747126436781,
+      "balanced_accuracy": 0.8505754245754246
+    },
+    {
+      "seed": 2,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8425787106446777,
+      "balanced_accuracy": 0.8425819180819181
+    },
+    {
+      "seed": 3,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8425787106446777,
+      "balanced_accuracy": 0.84257992007992
+    },
+    {
+      "seed": 4,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8420789605197402,
+      "balanced_accuracy": 0.8420764235764235
+    },
+    {
+      "seed": 5,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8350824587706147,
+      "balanced_accuracy": 0.8350844155844156
+    },
+    {
+      "seed": 6,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.84007996001999,
+      "balanced_accuracy": 0.84007992007992
+    },
+    {
+      "seed": 7,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.847576211894053,
+      "balanced_accuracy": 0.8475684315684315
+    },
+    {
+      "seed": 8,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.841079460269865,
+      "balanced_accuracy": 0.8410784215784215
+    },
+    {
+      "seed": 9,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8355822088955522,
+      "balanced_accuracy": 0.8355794205794206
+    },
+    {
+      "seed": 10,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8365817091454273,
+      "balanced_accuracy": 0.8365824175824176
+    },
+    {
+      "seed": 11,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8385807096451774,
+      "balanced_accuracy": 0.838580919080919
+    },
+    {
+      "seed": 12,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8435782108945528,
+      "balanced_accuracy": 0.8435794205794206
+    },
+    {
+      "seed": 13,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.847576211894053,
+      "balanced_accuracy": 0.8475814185814186
+    },
+    {
+      "seed": 14,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8370814592703648,
+      "balanced_accuracy": 0.8370844155844156
+    },
+    {
+      "seed": 15,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8305847076461769,
+      "balanced_accuracy": 0.8305824175824176
+    },
+    {
+      "seed": 16,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.848575712143928,
+      "balanced_accuracy": 0.848580919080919
+    },
+    {
+      "seed": 17,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8520739630184908,
+      "balanced_accuracy": 0.8520784215784216
+    },
+    {
+      "seed": 18,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8460769615192404,
+      "balanced_accuracy": 0.8460764235764235
+    },
+    {
+      "seed": 19,
+      "n_train": 8000,
+      "n_test": 2001,
+      "accuracy": 0.8435782108945528,
+      "balanced_accuracy": 0.8435784215784216
+    }
+  ],
+  "note": "The same frozen configuration is evaluated across repeated random splits. Mean \u00b1 SD is descriptive; test sets overlap across seeds."
+}

@@ -1,0 +1,52 @@
+{
+  "experiment": {
+    "start": 0,
+    "end_exclusive": 10001,
+    "representation": "wavelet",
+    "wavelet": "db2",
+    "max_level": 3,
+    "bands": [
+      "A3",
+      "D3",
+      "D2",
+      "D1"
+    ],
+    "features": [
+      "mean_abs"
+    ],
+    "padding": "right",
+    "mask_lsb": false,
+    "signal_length": 32,
+    "random_state": 42,
+    "train_fraction": 0.6000000000000001,
+    "val_fraction": 0.2,
+    "test_fraction": 0.2,
+    "method_note": "KMeans is fit on training features only; cluster-to-parity calibration uses training labels only."
+  },
+  "train": {
+    "n_samples": 6000,
+    "accuracy": 0.654,
+    "balanced_accuracy": 0.6539999999999999,
+    "accuracy_ci95_wilson": [
+      0.641868211909871,
+      0.6659347121379587
+    ],
+    "tn": 2081,
+    "fp": 919,
+    "fn": 1157,
+    "tp": 1843
+  },
+  "validation": {
+    "n_samples": 2000,
+    "accuracy": 0.652,
+    "balanced_accuracy": 0.652,
+    "accuracy_ci95_wilson": [
+      0.6308502369681283,
+      0.6725669592813158
+    ],
+    "tn": 677,
+    "fp": 323,
+    "fn": 373,
+    "tp": 627
+  }
+}
