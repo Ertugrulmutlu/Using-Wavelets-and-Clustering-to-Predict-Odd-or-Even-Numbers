@@ -1,150 +1,161 @@
-﻿# Wavelet-Based Parity Detection Revisited
+# Wavelet-Based Parity Detection Revisited
 
-This repository contains the code and reproducibility artifacts for:
+**Representation Dependence, Generalization, and Mechanistic Analysis**
 
-**Wavelet-Based Parity Detection Revisited: Representation Dependence, Generalization, and Mechanistic Analysis**
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Research](https://img.shields.io/badge/Project-Research%20%26%20Reproducibility-596579)
+[![Manuscript snapshot](https://img.shields.io/badge/Snapshot-paper--v2-26734d)](https://github.com/Ertugrulmutlu/Using-Wavelets-and-Clustering-to-Predict-Odd-or-Even-Numbers/tree/paper-v2)
 
-**Author:** Ertuğrul Mutlu  
-**Affiliation:** RWTH Aachen University, Department of Computer Engineering  
-**Revision:** September 2026
+Research code and experimental artifacts for the September 2026 manuscript revision by **Ertuğrul Mutlu**, RWTH Aachen University, Department of Computer Engineering.
 
-## Overview
+[Reproducibility guide](REPRODUCIBILITY.md) · [Primary metrics](reproducibility/artifacts/primary/metrics.json) · [Citation](CITATION.cff) · [Frozen manuscript snapshot](https://github.com/Ertugrulmutlu/Using-Wavelets-and-Clustering-to-Predict-Odd-or-Even-Numbers/tree/paper-v2)
 
-Parity is exactly determined by the least significant bit (LSB) of an integer, so machine learning is unnecessary for solving the task.
+## Research question
 
-This project instead uses parity as a controlled diagnostic for studying how a classical signal-processing representation can preserve, amplify, or suppress access to symbolic information that is already explicitly present in the input.
+Parity is exactly determined by the least significant bit (LSB): `n % 2` is an exact solution. Machine learning is unnecessary for that task.
 
-Integers are represented as fixed-width binary signals, transformed using the Discrete Wavelet Transform (DWT), summarized using wavelet coefficient statistics, and partitioned using k-means.
+Instead, this study uses parity as a controlled diagnostic: **how does a numerical representation affect the statistical recoverability of symbolic information already present in its input?**
 
-The clustering stage itself is unsupervised. However, cluster-to-parity calibration uses training labels only, so the complete classifier is not fully unsupervised.
+The experiments examine spatial bit layout, multiscale wavelet filtering, boundary extension and distribution shift. The contribution is explanatory, not a competitive parity prediction algorithm.
 
-## Primary configuration
+## Method
 
-The frozen primary model uses:
+```mermaid
+flowchart LR
+    A[Integer] --> B[32-bit binary signal]
+    B --> C[Level-3 db2 DWT]
+    C --> D[MAV per subband]
+    D --> E[K-means per subband]
+    E --> F[Cluster-to-parity calibration]
+    F --> G[Parity score and prediction]
+```
 
-- 32-bit left-zero-padded binary representation
-- Daubechies-2 (`db2`) wavelet
-- level-3 DWT
-- symmetric boundary extension
-- mean absolute coefficient magnitude (MAV)
-- independent k-means clustering per subband
-- `k = 2`
-- random seed 42
+K-means is fitted without labels; cluster-to-parity calibration uses training labels only. The complete prediction pipeline is therefore not fully unsupervised. After selecting the configuration on validation data, the frozen model is refitted on training plus validation data before the held-out test evaluation.
 
-The primary dataset contains all integers from 0 through 10,000.
+| Frozen primary setting | Value |
+| --- | --- |
+| Dataset | Integers 0–10,000 (inclusive) |
+| Signal | 32 bits, left-zero-padded |
+| Wavelet | Daubechies-2 (`db2`) |
+| Decomposition | Level 3, symmetric extension |
+| Features | Mean absolute coefficient magnitude (MAV) |
+| Subbands | A3, D3, D2, D1 |
+| Clustering | Independent k-means, k = 2 per subband |
+| Random seed | 42 |
+| Original split | 6,000 train / 2,000 validation / 2,001 test |
 
-The original split contains:
+## Results
 
-- 6,000 training samples
-- 2,000 validation samples
-- 2,001 held-out test samples
+### Frozen primary evaluation
 
-After model selection, the frozen configuration was re-fit on the combined train and validation sets and evaluated once on the held-out test set.
+| Metric | Value |
+| --- | ---: |
+| Held-out accuracy | **84.26%** |
+| Balanced accuracy | 84.26% |
+| 95% Wilson confidence interval | 82.60–85.79% |
+| Held-out samples | 2,001 |
+| Repeated-split accuracy (20 stratified 80/20 splits) | 84.20% ± 0.57 percentage points |
 
-## Primary result
+The repeated-split standard deviation is descriptive because the test subsets overlap. See the [primary metrics](reproducibility/artifacts/primary/metrics.json) and [repeated-seed results](reproducibility/artifacts/v4/repeated_seeds/repeated_seeds.json).
 
-Held-out test accuracy:
+| Actual / predicted | Even | Odd |
+| --- | ---: | ---: |
+| Even | 837 | 164 |
+| Odd | 151 | 849 |
 
-**84.26%**
+![Held-out parity scores](reproducibility/artifacts/primary/test_scores.png)
 
-95% Wilson confidence interval:
+### Representation and mechanism
 
-**82.60% - 85.79%**
+| Secondary experiment | Result | Evaluation |
+| --- | ---: | --- |
+| Original MAV-only configuration | 83.20% | Validation |
+| Natural LSB masked | 48.15% | Validation |
+| Right padding | 65.20% | Validation |
+| A3 approximation band alone | 83.20% | Validation |
+| Individual detail bands | 50.30–52.35% | Validation |
+| Best relocated LSB position | 98.60% | Validation |
+| Boundary-mode sensitivity | 54.45–83.20% | Validation |
+| Within-bit-length retraining | 78.38–87.56% | Separate held-out splits |
+| OOD range 100,001–1,000,000 | 59.69% | OOD evaluation |
 
-Confusion matrix:
+The 98.60% result is a secondary validation observation, **not** a replacement for the frozen 84.26% test result.
 
-- TN = 837
-- FP = 164
-- FN = 151
-- TP = 849
+![Validation accuracy across parity-bit positions](reproducibility/artifacts/v5/lsb_position_sweep/lsb_position_sweep.png)
 
-Across 20 stratified random 80/20 resplits, the same frozen representation obtains:
+The position sweep, LSB masking and subband controls indicate that access to parity information depends strongly on its location and the transformation applied to it. Cross-magnitude evaluation demonstrates limited extrapolation.
 
-**84.20% +/- 0.57%**
+| Analysis | Artifact |
+| --- | --- |
+| LSB masking / right padding | [Core ablations](reproducibility/artifacts/core_ablations/) |
+| Subband contribution | [CSV](reproducibility/artifacts/v4/subband_ablation/subband_ablation.csv) |
+| Bit-position sensitivity | [CSV](reproducibility/artifacts/v5/lsb_position_sweep/lsb_position_sweep.csv) |
+| Boundary extension | [CSV](reproducibility/artifacts/v5/boundary_modes/boundary_modes.csv) |
+| Cross-magnitude generalization | [CSV](reproducibility/artifacts/v4/ood_generalization/ood_generalization.csv) |
+| Within-bit-length retraining | [CSV](reproducibility/artifacts/v5/bitlength_control/bitlength_control.csv) |
 
-## Main findings
+## Reproduce the experiments
 
-The main contribution is explanatory rather than predictive.
+Use the Git tag `paper-v2` rather than the moving default branch to reproduce the manuscript. The recorded environment uses Python 3.12.13; exact dependencies are in [requirements-paper-v2.txt](requirements-paper-v2.txt).
 
-Key observations include:
+```bash
+git clone https://github.com/Ertugrulmutlu/Using-Wavelets-and-Clustering-to-Predict-Odd-or-Even-Numbers.git
+cd Using-Wavelets-and-Clustering-to-Predict-Odd-or-Even-Numbers
+git checkout paper-v2
+python -m venv .venv
+```
 
-- masking the natural LSB reduces validation accuracy to **48.15%**
-- right-padding the binary representation reduces validation accuracy to **65.20%**
-- the A3 approximation band alone reaches **83.20%**
-- individual detail bands remain near chance
-- moving the parity-carrying bit across the 32-bit signal changes validation accuracy substantially
-- one parity-bit position reaches **98.60%**
-- DWT boundary handling changes validation accuracy from **54.45% to 83.20%**
-- cross-magnitude extrapolation degrades substantially
-- within-bit-length retraining remains approximately **78-88%**
+Activate the environment with `source .venv/bin/activate` (Linux/macOS) or `.venv\Scripts\Activate.ps1` (Windows PowerShell).
 
-These experiments do not support the interpretation that wavelets discover the arithmetic rule of parity.
+```bash
+python -m pip install -r requirements-paper-v2.txt
+python reproducibility/scripts/wavelet_parity_v3.py --features mean_abs --final_test --results_dir runs/primary
+```
 
-Instead, they show that the accessibility of already-encoded symbolic information depends strongly on spatial layout, multiscale filtering, and boundary handling.
+This command uses the frozen default wavelet, width, padding, dataset and seed, with the MAV-only feature explicitly selected. Compare its metrics with the committed [primary results](reproducibility/artifacts/primary/metrics.json).
 
-## Repository structure
+For validation controls and secondary analysis commands, see the [reproducibility guide](REPRODUCIBILITY.md). The archived artifacts are preserved separately from newly generated runs.
 
-    .
-    |-- main.py
-    |-- requirements.txt
-    |-- requirements-paper-v2.txt
-    |-- REPRODUCIBILITY.md
-    `-- reproducibility
-        |-- MANIFEST.txt
-        |-- RUNTIME.txt
-        |-- scripts
-        |   |-- wavelet_parity_v2.py
-        |   |-- wavelet_parity_v3.py
-        |   |-- wavelet_parity_v4.py
-        |   `-- wavelet_parity_v5.py
-        `-- artifacts
-            |-- model_selection
-            |-- primary
-            |-- core_ablations
-            |-- v3_suite
-            |-- v4
-            `-- v5
+## Repository layout
 
-The original `main.py` is retained as a legacy implementation of the earlier experiment.
+```text
+.
+├── main.py                         # Original legacy experiment
+├── requirements.txt                # Exploratory dependencies
+├── requirements-paper-v2.txt       # Recorded manuscript environment
+├── REPRODUCIBILITY.md
+├── CITATION.cff
+└── reproducibility/
+    ├── MANIFEST.txt
+    ├── RUNTIME.txt
+    ├── scripts/
+    │   ├── wavelet_parity_v2.py     # Earlier leakage-safe experiment
+    │   ├── wavelet_parity_v3.py     # Model selection and frozen evaluation
+    │   ├── wavelet_parity_v4.py     # Robustness and generalization
+    │   └── wavelet_parity_v5.py     # Mechanistic controls
+    └── artifacts/
+        ├── model_selection/
+        ├── primary/
+        ├── core_ablations/
+        ├── v3_suite/
+        ├── v4/
+        └── v5/
+```
 
-For the revised manuscript, use the scripts and artifacts under `reproducibility/`.
+The original `main.py` is retained for historical reference; it fits and evaluates on the same samples and must not be used as evidence for held-out performance. Use V3–V5 for the revised study.
 
-## Reproducibility
+## Limitations and interpretation
 
-Detailed instructions and experiment descriptions are available in:
+- An exact symbolic baseline already solves parity perfectly.
+- The learned pipeline does not discover a new arithmetic rule.
+- Findings are specific to the tested representations, ranges and configurations.
+- Secondary experiments explain behavior; they do not establish generalization across arbitrary integer distributions.
+- The primary held-out result remains fixed; secondary analyses should not be used to select a new primary configuration.
 
-**REPRODUCIBILITY.md**
+## Citation and author
 
-The exact manuscript snapshot is identified by the Git tag:
+**Ertuğrul Mutlu** — RWTH Aachen University, Department of Computer Engineering.
 
-**paper-v2**
+If referencing the repository, use the [citation metadata](CITATION.cff) and identify the relevant snapshot (`paper-v2`). The manuscript title is *Wavelet-Based Parity Detection Revisited: Representation Dependence, Generalization, and Mechanistic Analysis*.
 
-Use that tag rather than the moving `main` branch when reproducing the manuscript.
-
-## Environment
-
-The recorded manuscript dependency versions are stored in:
-
-    requirements-paper-v2.txt
-
-Runtime information is stored in:
-
-    reproducibility/RUNTIME.txt
-
-Install the recorded dependencies with:
-
-    python -m pip install -r requirements-paper-v2.txt
-
-## Important interpretation note
-
-Parity is directly available from the least significant bit.
-
-This work is therefore not intended as a competitive parity classifier and does not claim that wavelets replace symbolic reasoning.
-
-The experiment is a controlled representation study: it asks how easily a known symbolic property remains statistically recoverable after a fixed numerical transformation.
-
-## Author
-
-**Ertuğrul Mutlu**  
-RWTH Aachen University  
-Department of Computer Engineering
+No publication venue or DOI is asserted in this repository citation.

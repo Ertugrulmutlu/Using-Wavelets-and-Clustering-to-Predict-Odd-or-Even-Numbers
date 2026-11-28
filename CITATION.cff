@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research code, please cite this software and identify the snapshot used."
+type: software
+title: "Wavelet-Based Parity Detection Revisited: Representation Dependence, Generalization, and Mechanistic Analysis (reproducibility code)"
+authors:
+  - family-names: "Mutlu"
+    given-names: "Ertuğrul"
+repository-code: "https://github.com/Ertugrulmutlu/Using-Wavelets-and-Clustering-to-Predict-Odd-or-Even-Numbers"
+url: "https://github.com/Ertugrulmutlu/Using-Wavelets-and-Clustering-to-Predict-Odd-or-Even-Numbers/tree/paper-v2"
+version: "paper-v2"

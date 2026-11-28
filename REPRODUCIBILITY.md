@@ -1,175 +1,109 @@
-﻿# Reproducibility Guide
+# Reproducibility Guide
 
-This document describes the reproducibility bundle associated with the September 2026 revision of:
+This guide describes the September 2026 revision of **Wavelet-Based Parity Detection Revisited: Representation Dependence, Generalization, and Mechanistic Analysis**.
 
-**Wavelet-Based Parity Detection Revisited: Representation Dependence, Generalization, and Mechanistic Analysis**
+## Snapshot and environment
+
+Use the Git tag `paper-v2`, not the moving `main` branch, for manuscript replication. Recorded runtime information is in [RUNTIME.txt](reproducibility/RUNTIME.txt), and the artifact inventory is in [MANIFEST.txt](reproducibility/MANIFEST.txt).
+
+The recorded environment is Python 3.12.13. In an activated virtual environment, install the exact recorded dependencies:
+
+```bash
+python -m pip install -r requirements-paper-v2.txt
+```
+
+The commands below are run from the repository root. They write new outputs under `runs/` rather than overwriting the archived artifacts. Numerical results may vary across environments.
 
 ## Frozen primary configuration
 
-The primary model is fixed to:
+| Setting | Value |
+| --- | --- |
+| Dataset | Integers 0–10,000 inclusive |
+| Signal width | 32 bits |
+| Padding | Left-zero padding |
+| Wavelet | db2 |
+| Decomposition level | 3 |
+| Boundary mode | Symmetric |
+| Feature | Mean absolute coefficient magnitude (MAV) |
+| Clusters per subband | 2 |
+| Random state | 42 |
+| Original split | 6,000 train / 2,000 validation / 2,001 test |
 
-- signal width: 32 bits
-- padding: left-zero padding
-- wavelet: db2
-- decomposition level: 3
-- boundary mode: symmetric
-- feature: mean absolute coefficient magnitude (MAV)
-- k-means clusters per subband: 2
-- random state: 42
+After configuration selection, final clustering models and training-label calibration are refitted using the combined training and validation sets before the single held-out evaluation. The held-out test set is not used for secondary model selection.
 
-The primary dataset contains integers from 0 through 10,000.
+```bash
+python reproducibility/scripts/wavelet_parity_v3.py --features mean_abs --final_test --results_dir runs/primary
+```
 
-The primary split contains:
+The explicit `--features mean_abs` argument is essential: the default includes three feature types. The other settings use the frozen V3 defaults.
 
-- 6,000 training samples
-- 2,000 validation samples
-- 2,001 held-out test samples
+Expected archived metrics ([JSON](reproducibility/artifacts/primary/metrics.json)):
 
-After configuration selection, the final clustering models and training-label calibration values are re-fit using the combined train and validation sets before the single held-out test evaluation.
+| Metric | Value |
+| --- | --- |
+| N | 2,001 |
+| Accuracy | 84.26% |
+| Balanced accuracy | 84.26% |
+| 95% Wilson CI | 82.60–85.79% |
+| TN / FP / FN / TP | 837 / 164 / 151 / 849 |
 
-## Frozen primary result
+## Validation-stage experiments (V3)
 
-The held-out primary result is:
+```bash
+python reproducibility/scripts/wavelet_parity_v3.py --features mean_abs --mask_lsb --results_dir runs/lsb_masked_mav
+python reproducibility/scripts/wavelet_parity_v3.py --features mean_abs --padding right --results_dir runs/right_padding_mav
+python reproducibility/scripts/wavelet_parity_v3.py --suite --results_dir runs/v3_suite
+```
 
-- N = 2,001
-- accuracy = 84.26%
-- balanced accuracy = 84.26%
-- 95% Wilson CI = 82.60% - 85.79%
-- TN = 837
-- FP = 164
-- FN = 151
-- TP = 849
+The clean MAV-only ablations give 48.15% (LSB masked) and 65.20% (right padding) on the same validation split. Do not combine `--suite` with `--final_test`: the suite is validation-only.
 
-The held-out primary test set is not used for secondary model selection.
+Model-selection comparisons cover wavelet family, decomposition depth and signal width. For the available arguments, run:
 
-## Scripts
+```bash
+python reproducibility/scripts/wavelet_parity_v3.py --help
+```
 
-### wavelet_parity_v2.py
+## Secondary robustness and generalization (V4)
 
-Earlier leakage-safe experimental implementation.
+```bash
+python reproducibility/scripts/wavelet_parity_v4.py --mode all --results_dir runs/v4
+```
 
-### wavelet_parity_v3.py
+Individual modes: `seeds`, `subbands`, `ood`, `learning`. The default OOD analysis includes 900,000 integers in the largest range; exhaustive execution may be computationally expensive.
 
-Primary model-selection and frozen evaluation pipeline.
+Across 20 stratified random 80/20 splits (seeds 0–19), the frozen representation obtains **84.20% ± 0.57 percentage points** in test accuracy. Because the test subsets overlap, the standard deviation is descriptive rather than based on independent datasets.
 
-This script is also used for the clean MAV-only representation ablations.
+## Secondary mechanisms (V5)
 
-### wavelet_parity_v4.py
+```bash
+python reproducibility/scripts/wavelet_parity_v5.py --mode all --results_dir runs/v5
+```
 
-Secondary robustness and generalization analyses:
+Individual modes: `position`, `permutation`, `bitlength`, `boundary`, `coarse_baseline`, `k_sensitivity`.
 
-- repeated random splits
-- learning curve
-- cross-magnitude out-of-distribution evaluation
-- subband ablation
+Separate models are trained and evaluated within 10-, 12-, 14-, 16-, 18- and 20-bit magnitude bands. For the smaller bands all available integers are used. The 18- and 20-bit bands each use a reproducible parity-stratified cap of 50,000 samples before an 80/20 split (10,000 test examples each).
 
-### wavelet_parity_v5.py
+V4 and V5 explain robustness and limitations; they do not replace the frozen primary result.
 
-Secondary mechanistic analyses:
+## Script and artifact inventory
 
-- LSB-position sweep
-- spatial reordering
-- boundary-mode sensitivity
-- k-means cluster-count sensitivity
-- bit-length-controlled experiments
-- coarse-representation controls
+| Script | Purpose |
+| --- | --- |
+| `main.py` | Original exploratory implementation; not held-out evaluation |
+| `wavelet_parity_v2.py` | Earlier leakage-safe experiment |
+| `wavelet_parity_v3.py` | Model selection, primary evaluation and validation controls |
+| `wavelet_parity_v4.py` | Repeated splits, learning curve, OOD and subband ablation |
+| `wavelet_parity_v5.py` | Bit-position, spatial ordering, boundary, k and bit-length controls, coarse baselines |
 
-## Artifact directories
+Scripts V2–V5 are located in `reproducibility/scripts/`.
 
-### artifacts/primary
+| Archived artifact directory | Contents |
+| --- | --- |
+| [primary](reproducibility/artifacts/primary/) | Split indices, validation and test scores, metrics and figures |
+| [model_selection](reproducibility/artifacts/model_selection/) | Validation-stage configuration comparisons |
+| [core_ablations](reproducibility/artifacts/core_ablations/) | Clean MAV-only controls |
+| [v3_suite](reproducibility/artifacts/v3_suite/) | Broader validation ablations |
+| [v4](reproducibility/artifacts/v4/) | Robustness, learning curves, OOD and subband results |
+| [v5](reproducibility/artifacts/v5/) | Mechanistic controls and sensitivity analyses |
 
-Contains the frozen primary split, validation outputs, held-out test predictions, metrics, and figures.
-
-### artifacts/model_selection
-
-Contains validation-stage experiments used to compare:
-
-- wavelet family
-- decomposition depth
-- binary signal width
-
-### artifacts/core_ablations
-
-Contains the clean MAV-only controlled ablations.
-
-LSB-masked configuration:
-
-- validation accuracy = 48.15%
-- same validation split as the primary model-selection experiment
-
-Right-padding configuration:
-
-- validation accuracy = 65.20%
-- same validation split as the primary model-selection experiment
-
-### artifacts/v3_suite
-
-Contains the broader V3 validation ablation suite.
-
-### artifacts/v4
-
-Contains:
-
-- repeated-seed robustness
-- learning curve
-- cross-magnitude OOD evaluation
-- subband ablation
-
-### artifacts/v5
-
-Contains:
-
-- bit-length controls
-- boundary-mode sensitivity
-- k sensitivity
-- LSB-position sweep
-- spatial reordering
-- coarse-representation controls
-
-## Repeated-split robustness
-
-Across 20 stratified 80/20 splits with random seeds 0 through 19, the frozen representation obtains:
-
-**84.20% +/- 0.57% test accuracy**
-
-The split-specific test subsets overlap, so the standard deviation is descriptive rather than an estimate based on independent datasets.
-
-## Bit-length-controlled experiment
-
-Separate models are trained and evaluated within 10-, 12-, 14-, 16-, 18-, and 20-bit magnitude bands.
-
-For the smaller bands, the available integers are used directly.
-
-For the 18-bit and 20-bit bands, computation is capped at a reproducibly sampled, parity-stratified set of 50,000 integers per band.
-
-Each sampled band is subsequently split 80/20 into train and test sets, producing 10,000 test samples for the 18-bit and 20-bit experiments.
-
-## Primary versus secondary experiments
-
-The 84.26% held-out test result is the frozen primary result.
-
-V4 and V5 experiments are secondary robustness and mechanistic analyses.
-
-They are intended to explain the behavior and limitations of the representation and do not replace the primary held-out evaluation.
-
-## Environment
-
-Recorded dependency versions are stored in:
-
-    requirements-paper-v2.txt
-
-Recorded runtime metadata is stored in:
-
-    reproducibility/RUNTIME.txt
-
-Install the recorded dependencies with:
-
-    python -m pip install -r requirements-paper-v2.txt
-
-## Release identifier
-
-The manuscript reproducibility snapshot is identified by the Git tag:
-
-**paper-v2**
-
-Use `paper-v2` rather than the moving default branch when reproducing the September 2026 manuscript revision.
+Compare newly generated JSON/CSV outputs against the archived evidence. The commands document the inspected script interfaces; they are not a report of fresh execution.

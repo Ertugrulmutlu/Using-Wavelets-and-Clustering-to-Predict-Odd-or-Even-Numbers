@@ -1,5 +1,5 @@
-Python 3.8+
+# Exploratory dependencies; for the manuscript use requirements-paper-v2.txt.
 numpy
-pywt
+PyWavelets
 scikit-learn
 matplotlib
